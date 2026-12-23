@@ -1,0 +1,41 @@
+Problem statement: 
+Simulations are used throughout the automotive industry to validate designs for structural/aerodynamic/thermal performance. CAE (Computer Aided Engineering) simulation solvers are computationally expensive and hence require high time and computational costs & solver license costs. This impedes design iterations for achieving desired performance while reducing material/manufacturing costs.
+
+Opportunity: 
+AI models trained on data derived from CAE simulation runs can achieve very close results to actual solvers and hence can be used for majority of simulations. CAE simulations would only be used for validation. This reduces time taken, computation cost/license costs. It also opens up possibilities of thousands of automated design iterations to achieve the best performance.
+Cloud infrastructure is necessary for offering this product as a service. Inferencing would require GPU compute, and to keep it lightweight, cloud services such as AWS are necessary. 
+
+Solution:
+Model Training:
+Model is pre-trained on existing simulation data. Some training data is publicly available and many of CAE simulation runs have already been completed on the High Performance Computer (HPC). The model can include physics-based losses to make it more accurate in certain scenarios.
+This solution leverages the knowledge from the existing pool of simulation data to improve the current CAE process, and brings ease of use and time savings so as to not alter current workflows in the business. Apart from reducing time and costs which are previously stated, this new method would help in performing fully populated Design of Experiments. 
+
+Cloud infrastructure for inference pipeline:
+A serverless, event-driven AWS architecture was implemented where a GPU instance is provisioned only when a prediction job is received. The workflow uses S3, Lambda, AWS Batch and ECR to automatically trigger the prediction, process the workload, store the results and release the GPU resources after completion.
+Cloud architecture diagram is attached along with PDF
+
+Analysis:
+1. CAE Simulation Frequency Before vs. Now
+Testing frequency has no fixed count; the simulations can be run on a couple of times a day depending on engineering needs, with each run taking hours in current setup.
+This solution allows teams to execute an unlimited number of simulations in minutes at a drastically reduced cost.
+
+2. Patentability of the Technology
+The model utilizes an existing research paper as a baseline architecture. This was further trained and customized by JLR to create a self-developed, in-house trained model.
+Though the specific implementation is unique to the workflow, its formal patentability requires validation.
+
+3. Removing License Dependencies
+Commercial CAE workflows rely on supplier licenses that scale directly with user adoption, multiplying costs as the user base grows.
+External tools create vendor lock-in by binding the engineering pipeline to proprietary file formats (such as .odb).
+Transitioning to the in-house CAE-AI platform replaces scaling supplier costs with a fixed-cost internal team, generating an estimated 10x more savings.
+
+4. Reduction in Time Taken
+Traditional workflows require a slow, serial process where a single iteration demands hours of compute, such as 4 hours of simulation on 320 GB of GPU memory.
+Our solution bypasses the heavy compute phase, delivering nearly seconds of inference to predict engineering metrics like drag and pressure fields instantly.
+This architectural shift provides results 9x faster than traditional methods.
+
+5. The Necessity of the Cloud
+AI models trained on CAE data achieve results close to actual solvers, allowing them to handle the majority of simulations while reserving traditional CFD strictly for validation.
+This approach drastically cuts computation time and license costs, opening up possibilities for thousands of automated design iterations.
+Offering this product as a service requires GPU compute for inferencing. Cloud platforms like AWS are mandatory to keep the architecture lightweight.
+The cloud setup is highly cost-effective because it triggers the capacity only when a job lands in S3, running the job on a GPU container and shutting down the infrastructure immediately afterward rather than keeping hardware running 24x7.
+With the POC, a simulation that previously took hours to complete can now be completed in just 5 - 7 minutes. The cloud infrastructure was designed to make the process significantly more cost-effective, reducing the estimated cost from around £100 to just a few pounds per simulation.
